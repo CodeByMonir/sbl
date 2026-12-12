@@ -10,7 +10,6 @@ import {
 	House,
 } from "lucide-react";
 
-
 const featuredCategories = [
 	{
 		name: "Fashion",
@@ -38,46 +37,48 @@ const featuredCategories = [
 	},
 ];
 
-
 export default function Hero() {
 	return (
-		<section className="relative overflow-hidden bg-[#F8F3EA] px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
-			{/* Background decoration */}
-			<div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#E8D7C1] opacity-40 blur-3xl" />
-			<div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#E8D7C1] opacity-30 blur-3xl" />
+		<section className="relative overflow-hidden bg-[#F8F3EA] px-4 py-14 sm:px-8 sm:py-16 lg:px-16 lg:py-24">
+			{/* Background Decoration */}
+			<div className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-[#E8D7C1] opacity-40 blur-3xl sm:h-96 sm:w-96" />
+			<div className="pointer-events-none absolute -bottom-40 -left-32 h-72 w-72 rounded-full bg-[#E8D7C1] opacity-30 blur-3xl sm:h-96 sm:w-96" />
 
-			<div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-10">
-				{/* Left content */}
-				<div className="z-10 max-w-2xl">
-					<div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D9C5AC] bg-white px-4 py-2">
-						<Sparkles size={15} className="text-[#C6621F]" />
-						<span className="text-xs font-semibold tracking-wider text-[#79543C]">
+			<div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2 lg:gap-10">
+				{/* Left Content */}
+				<div className="z-10 min-w-0 max-w-2xl">
+					<div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D9C5AC] bg-white/80 px-3.5 py-2 sm:mb-6 sm:px-4">
+						<Sparkles
+							size={14}
+							className="shrink-0 text-[#C6621F]"
+						/>
+						<span className="text-[10px] font-semibold tracking-wider text-[#79543C] sm:text-xs">
 							WELCOME TO DEMO MART
 						</span>
 					</div>
 
-					<h1 className="text-4xl font-bold leading-tight tracking-tight text-[#2D1810] sm:text-5xl lg:text-6xl">
+					<h1 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-[#2D1810] min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
 						Everything You Need.
 						<span className="mt-2 block text-[#C6621F]">
 							All in One Place.
 						</span>
 					</h1>
 
-					<p className="mt-6 max-w-lg text-base leading-8 text-[#765F50] sm:text-lg">
+					<p className="mt-5 max-w-lg text-sm leading-7 text-[#765F50] sm:mt-6 sm:text-base sm:leading-8 lg:text-lg">
 						From fashion and electronics to beauty, home essentials,
 						and more. Discover a world of products with a convenient
 						shopping experience.
 					</p>
 
-					{/* Search form */}
+					{/* Search Form */}
 					<form
 						action="/search"
 						method="GET"
-						className="mt-8 flex max-w-xl flex-col gap-3 rounded-xl border border-[#E5D6C5] bg-white p-2 shadow-sm sm:flex-row sm:items-center"
+						className="mt-7 flex w-full max-w-xl flex-col gap-2 rounded-xl border border-[#E5D6C5] bg-white p-2 shadow-sm sm:mt-8 sm:flex-row sm:items-center"
 					>
-						<div className="flex min-w-0 flex-1 items-center gap-3 px-3">
+						<div className="flex min-w-0 flex-1 items-center gap-3 px-2 sm:px-3">
 							<Search
-								size={21}
+								size={20}
 								className="shrink-0 text-[#967A65]"
 							/>
 
@@ -86,23 +87,23 @@ export default function Hero() {
 								name="q"
 								placeholder="Search products, brands, categories..."
 								aria-label="Search products, brands and categories"
-								className="h-11 w-full min-w-0 bg-transparent text-sm text-[#2D1810] outline-none placeholder:text-[#967A65]"
+								className="h-11 w-full min-w-0 bg-transparent text-sm text-[#2D1810] outline-none placeholder:text-xs placeholder:text-[#967A65] sm:placeholder:text-sm"
 							/>
 						</div>
 
 						<button
 							type="submit"
-							className="rounded-lg bg-[#C6621F] px-7 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#A94D16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6621F] active:scale-[0.98]"
+							className="w-full rounded-lg bg-[#C6621F] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#A94D16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6621F] active:scale-[0.98] sm:w-auto sm:px-7"
 						>
 							Search Products
 						</button>
 					</form>
 
-					{/* CTA buttons */}
-					<div className="mt-7 flex flex-wrap items-center gap-4">
+					{/* CTA Buttons */}
+					<div className="mt-6 flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap min-[400px]:items-center sm:mt-7 sm:gap-4">
 						<Link
 							href="/shop"
-							className="inline-flex items-center gap-2 rounded-lg bg-[#2D1810] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#493025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D1810]"
+							className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2D1810] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#493025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D1810] min-[400px]:w-auto sm:px-7"
 						>
 							Shop Now
 							<ArrowRight size={17} />
@@ -110,97 +111,101 @@ export default function Hero() {
 
 						<Link
 							href="/categories"
-							className="rounded-lg border border-[#CBB49D] px-7 py-3.5 text-sm font-semibold text-[#2D1810] transition-colors hover:bg-[#EFE3D5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6621F]"
+							className="inline-flex w-full items-center justify-center rounded-lg border border-[#CBB49D] px-6 py-3.5 text-sm font-semibold text-[#2D1810] transition-colors hover:bg-[#EFE3D5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6621F] min-[400px]:w-auto sm:px-7"
 						>
 							Explore Categories
 						</Link>
 					</div>
 
-					{/* Trust indicators */}
-					<div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#E5D6C5] pt-6">
+					{/* Trust Indicators */}
+					<div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#E5D6C5] pt-5 sm:mt-10 sm:gap-7 sm:pt-6">
 						<div>
-							<p className="text-xl font-bold text-[#2D1810]">
+							<p className="text-lg font-bold text-[#2D1810] sm:text-xl">
 								Multiple
 							</p>
-							<p className="mt-1 text-xs text-[#765F50]">
+							<p className="mt-1 text-[10px] leading-5 text-[#765F50] sm:text-xs">
 								Product Categories
 							</p>
 						</div>
 
 						<div>
-							<p className="text-xl font-bold text-[#2D1810]">
+							<p className="text-lg font-bold text-[#2D1810] sm:text-xl">
 								One
 							</p>
-							<p className="mt-1 text-xs text-[#765F50]">
+							<p className="mt-1 text-[10px] leading-5 text-[#765F50] sm:text-xs">
 								Shopping Destination
 							</p>
 						</div>
 
 						<div>
-							<p className="text-xl font-bold text-[#2D1810]">
+							<p className="text-lg font-bold text-[#2D1810] sm:text-xl">
 								Easy
 							</p>
-							<p className="mt-1 text-xs text-[#765F50]">
+							<p className="mt-1 text-[10px] leading-5 text-[#765F50] sm:text-xs">
 								Online Shopping
 							</p>
 						</div>
 					</div>
 				</div>
 
-				{/* Right visual */}
-				<div className="relative mx-auto flex w-full max-w-xl items-center justify-center py-8 lg:py-0">
-					{/* Decorative background */}
-					<div className="absolute h-72 w-72 rounded-full bg-[#E8D7C1] sm:h-96 sm:w-96" />
+				{/* Right Visual */}
+				<div className="relative mx-auto w-full max-w-xl pb-12 pt-4 sm:pb-16 sm:pt-8 lg:py-8">
+					{/* Decorative Background */}
+					<div className="absolute left-1/2 top-1/2 aspect-square w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8D7C1]" />
 
+					{/* Category Cards */}
 					<div className="relative grid w-full grid-cols-2 gap-3 sm:gap-5">
 						{featuredCategories.map((category, index) => (
 							<Link
 								href="/categories"
 								key={category.name}
-								className={`group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-2xl p-5 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl sm:min-h-48 sm:p-7 ${
+								className={`group relative flex min-h-[145px] flex-col justify-between overflow-hidden rounded-xl p-3.5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl min-[400px]:min-h-[160px] min-[400px]:p-4 sm:min-h-48 sm:rounded-2xl sm:p-7 ${
 									index === 1 || index === 3
-										? "translate-y-5"
+										? "translate-y-4 sm:translate-y-5"
 										: ""
 								}`}
 								style={{
 									backgroundColor: category.color,
 								}}
 							>
-								<div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20 text-white backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+								<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/20 text-white backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12 sm:rounded-xl">
 									<category.icon
-										size={25}
+										size={22}
 										strokeWidth={1.8}
 									/>
 								</div>
 
-								<div>
-									<h3 className="text-lg font-bold text-white sm:text-xl">
+								<div className="mt-5">
+									<h3 className="text-sm font-bold text-white min-[400px]:text-base sm:text-xl">
 										{category.name}
 									</h3>
-									<p className="mt-1 text-xs text-white/85 sm:text-sm">
+
+									<p className="mt-1 text-[10px] leading-5 text-white/85 min-[400px]:text-xs sm:text-sm">
 										{category.description}
 									</p>
 								</div>
 
 								<ArrowRight
-									size={18}
-									className="absolute right-5 top-5 text-white/80 transition-transform duration-300 group-hover:translate-x-1"
+									size={17}
+									className="absolute right-3 top-3 text-white/80 transition-transform duration-300 group-hover:translate-x-1 sm:right-5 sm:top-5 sm:size-[18px]"
 								/>
 							</Link>
 						))}
 					</div>
 
-					{/* Floating label */}
-					<div className="absolute -bottom-20 right-0 rounded-xl border border-[#E5D6C5] bg-transparent p-4 shadow-lg sm:right-2">
-						<div className="flex items-center gap-3">
-							<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#C6621F]/10 text-[#C6621F]">
-								<ShoppingBag size={21} />
+					{/* Floating Label */}
+					<div className="absolute -bottom-5 right-0 z-10 max-w-[245px] rounded-xl border border-white/50 bg-white/30 p-3 shadow-lg backdrop-blur-md min-[400px]:right-1 min-[400px]:max-w-[300px] sm:-bottom-15 sm:right-2 sm:rounded-2xl sm:p-4">
+						<div className="flex items-center gap-2.5 sm:gap-3">
+							<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#C6621F]/10 text-[#C6621F] sm:h-10 sm:w-10">
+								<ShoppingBag size={20} />
 							</div>
-							<div>
-								<p className="text-xs font-medium text-[#967A65]">
+
+							<div className="min-w-0">
+								<p className="text-[10px] font-medium text-[#765F50] sm:text-xs">
 									Your shopping destination
 								</p>
-								<p className="mt-1 text-sm font-bold text-[#2D1810]">
+
+								<p className="mt-1 text-xs font-bold leading-5 text-[#2D1810] sm:text-sm">
 									We have the category you want.
 								</p>
 							</div>
