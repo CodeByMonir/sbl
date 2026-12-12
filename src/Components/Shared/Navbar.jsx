@@ -10,13 +10,15 @@ import {
 	Menu,
 	X,
 	ChevronRight,
-	BookOpen,
+	ShoppingBag,
 } from "lucide-react";
 
 const navigation = [
 	{ name: "Home", href: "/" },
 	{ name: "Shop", href: "/shop" },
 	{ name: "Categories", href: "/categories" },
+	{ name: "Offers", href: "/offers" },
+	{ name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -38,23 +40,23 @@ export default function Navbar() {
 					onClick={closeMenu}
 					className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6621F]"
 				>
-					<div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2D1810] text-[#FFFFFF]">
-						<BookOpen size={26} strokeWidth={1.7} />
+					<div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2D1810] text-white">
+						<ShoppingBag size={25} strokeWidth={1.8} />
 					</div>
 
 					<div>
 						<span className="block text-xl font-bold tracking-tight text-[#2D1810]">
-							Smart<span className="text-[#C6621F]">LearBook</span>
+							Demo <span className="text-[#C6621F]">Mart</span>
 						</span>
 
-						<span className="block text-[10px] font-medium tracking-[0.18em] text-[#967A65]">
-							YOUR ONLINE BOOKSTORE
+						<span className="block text-[10px] font-medium tracking-[0.16em] text-[#967A65]">
+							YOUR EVERYDAY SHOPPING MALL
 						</span>
 					</div>
 				</Link>
 
 				{/* Desktop navigation */}
-				<div className="hidden items-center gap-7 lg:flex">
+				<div className="hidden items-center gap-6 lg:flex">
 					{navigation.map((item) => (
 						<Link
 							key={item.name}
@@ -98,7 +100,7 @@ export default function Navbar() {
 					<Link
 						href="/cart"
 						aria-label="Shopping cart"
-						className="relative rounded-lg bg-[#2D1810] p-2.5 text-[#FFFFFF] transition-colors hover:bg-[#493025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6621F]"
+						className="relative rounded-lg bg-[#2D1810] p-2.5 text-white transition-colors hover:bg-[#493025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6621F]"
 					>
 						<ShoppingCart size={21} strokeWidth={1.8} />
 
@@ -110,6 +112,19 @@ export default function Navbar() {
 
 				{/* Mobile actions */}
 				<div className="flex items-center gap-2 md:hidden">
+					<button
+						type="button"
+						onClick={() => {
+							setSearchOpen(!searchOpen);
+							setMenuOpen(false);
+						}}
+						aria-label="Toggle search"
+						aria-expanded={searchOpen}
+						className="rounded-lg p-2 text-[#2D1810] hover:bg-[#EFE3D5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C6621F]"
+					>
+						<Search size={21} strokeWidth={1.8} />
+					</button>
+
 					<Link
 						href="/cart"
 						aria-label="Shopping cart"
@@ -124,7 +139,10 @@ export default function Navbar() {
 
 					<button
 						type="button"
-						onClick={() => setMenuOpen(!menuOpen)}
+						onClick={() => {
+							setMenuOpen(!menuOpen);
+							setSearchOpen(false);
+						}}
 						aria-label={
 							menuOpen
 								? "Close navigation menu"
@@ -158,8 +176,8 @@ export default function Navbar() {
 							type="search"
 							name="q"
 							autoFocus
-							placeholder="Search books, authors..."
-							aria-label="Search books and authors"
+							placeholder="Search products, brands, categories..."
+							aria-label="Search products, brands and categories"
 							className="min-w-0 flex-1 rounded-lg border border-[#D9C5AC] bg-white px-4 py-3 text-sm text-[#2D1810] outline-none placeholder:text-[#967A65] focus-visible:ring-2 focus-visible:ring-[#C6621F]"
 						/>
 
@@ -188,7 +206,6 @@ export default function Navbar() {
 								className="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold text-[#2D1810] transition-colors hover:bg-[#EFE3D5] hover:text-[#C6621F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C6621F]"
 							>
 								{item.name}
-
 								<ChevronRight size={17} strokeWidth={1.8} />
 							</Link>
 						))}
